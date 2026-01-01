@@ -1,0 +1,977 @@
+% ============================================================
+% Bridge Paper 7: Statistical Structure of Admissible Geometry
+% First Draft — December 4, 2025
+% Vibrational Field Dynamics Series
+% ============================================================
+
+\documentclass[11pt]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes,calc,decorations.pathmorphing}
+
+% ============================================================
+% Hyperref Setup
+% ============================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!70!black
+}
+
+% ============================================================
+% Theorem Environments
+% ============================================================
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+% ============================================================
+% Custom Commands
+% ============================================================
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+% ============================================================
+% Title and Author
+% ============================================================
+\title{\textbf{Bridge Paper 7: Statistical Structure of Admissible Geometry}}
+
+\author{
+    Lee Smart \\
+    \textit{Vibrational Field Dynamics Institute} \\
+    \texttt{contact@vibrationalfielddynamics.org} \\
+    X (Twitter): \texttt{@vfd\_org}
+}
+
+\date{December 4, 2025}
+
+% ============================================================
+% Document
+% ============================================================
+\begin{document}
+
+\maketitle
+
+\vspace{0.5cm}
+\begin{center}
+\end{center}
+
+% ============================================================
+% Abstract
+% ============================================================
+\begin{abstract}
+Bridge Paper 6 established that equilibrium configurations in Vibrational Field Dynamics (VFD) are selected through admissibility constraints on the configuration space $\G$. This paper addresses the structural consequence that arises when admissibility does not determine a unique history: the necessity of ensembles. When multiple histories satisfy all admissibility conditions, the appropriate mathematical description is not a choice among them but an ensemble over them. We show that relative weights within such ensembles emerge from reconstruction consistency---specifically, from the mismatch functional $\M$ introduced in earlier bridge papers. This weighting is not imposed axiomatically but arises from the geometric structure of admissible sets. We demonstrate that overlapping admissible histories generically produce interference-like cross-terms as a purely geometric effect, without invoking wave mechanics. The classical limit of BP6 is recovered when admissibility sharpens to single-history dominance. No probability axioms, stochastic processes, or quantum postulates are assumed at any stage of the construction. Throughout, we maintain the conservative scope of the bridge paper series: statistics emerge from constraint geometry, not from randomness, and no quantum formalism is introduced or claimed.
+\end{abstract}
+
+\vspace{0.5cm}
+\tableofcontents
+\newpage
+
+% ============================================================
+% Section 1: Introduction
+% ============================================================
+\section{Introduction: Beyond Deterministic Selection}
+\label{sec:introduction}
+
+\subsection{Recap of BP6}
+\label{subsec:recap}
+
+Bridge Paper 6 \cite{BP6} established that equilibrium configurations in Vibrational Field Dynamics are not selected by minimising an action functional, but through admissibility constraints on the configuration space $\G$. A history $\gamma: [0,1] \to \G$ is admissible if it satisfies the reconstruction consistency conditions formalised via the mismatch functional $\M[\gamma]$. BP6 demonstrated that this geometric selection mechanism recovers deterministic dynamics in appropriate limits.
+
+\subsection{The Non-Uniqueness Problem}
+\label{subsec:nonuniqueness}
+
+A foundational assumption in BP6 was that admissibility conditions generically select a unique history, or at least a discrete set from which physical considerations determine a single outcome. However, this assumption requires examination.
+
+In configuration spaces of sufficient complexity, admissibility constraints may carve out regions of finite measure rather than isolated points. When the admissible set $\A \subset \G$ contains multiple histories---each satisfying all reconstruction consistency conditions---the question arises: what is the correct mathematical description?
+
+\begin{remark}
+\label{rem:nonuniqueness}
+The non-uniqueness we address is not epistemic (uncertainty about which history occurs) but structural (multiple histories are equally admissible given the constraints). This distinction is essential: we are not modelling ignorance but characterising the geometry of $\A$.
+\end{remark}
+
+\subsection{Admissibility Does Not Imply Determinism}
+\label{subsec:admissibility}
+
+The admissibility framework of BP6 is fundamentally a constraint framework. Constraints specify what is geometrically consistent; they do not, by themselves, mandate that consistency be unique. Determinism---the selection of a single history---is a special case that obtains when constraints are sufficiently restrictive.
+
+When constraints permit multiple admissible histories, demanding that ``one of them occurs'' imports assumptions foreign to the geometric framework. The mathematically natural description is to work with the full admissible set.
+
+\subsection{Purpose of BP7}
+\label{subsec:purpose}
+
+This paper develops the statistical structure that emerges when admissible geometry selection is non-unique. Our aims are circumscribed:
+
+\begin{enumerate}[label=(\roman*)]
+    \item To define ensembles of admissible histories as geometric objects on $\G$.
+    \item To show that relative weights emerge from reconstruction consistency via $\M$.
+    \item To characterise the interference-like structure arising from overlapping histories.
+    \item To demonstrate recovery of BP6's deterministic limit.
+\end{enumerate}
+
+We emphasise what BP7 does \emph{not} attempt: it does not derive quantum theory, introduce measurement, or posit fundamental randomness. Statistics here are structural, arising from the geometry of admissible sets.
+
+% ============================================================
+% Figure 1: Bridge Paper Arc
+% ============================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=2.5cm,
+    box/.style={rectangle, draw=black, thick, minimum width=2.2cm, minimum height=1cm, align=center, fill=blue!5},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+
+% Nodes
+\node[box] (BP4) {BP4\\[2pt]\footnotesize Moduli\\Structure};
+\node[box, right=of BP4] (BP5) {BP5\\[2pt]\footnotesize Reconstruction\\Consistency};
+\node[box, right=of BP5] (BP6) {BP6\\[2pt]\footnotesize Admissible\\Selection};
+\node[box, right=of BP6, fill=blue!15] (BP7) {BP7\\[2pt]\footnotesize Statistical\\Structure};
+
+% Arrows
+\draw[arrow] (BP4) -- (BP5);
+\draw[arrow] (BP5) -- (BP6);
+\draw[arrow] (BP6) -- (BP7);
+
+% Labels below
+\node[below=0.5cm of BP4, font=\footnotesize, align=center] {Configuration\\space $\G$};
+\node[below=0.5cm of BP5, font=\footnotesize, align=center] {Mismatch\\functional $\M$};
+\node[below=0.5cm of BP6, font=\footnotesize, align=center] {Admissible\\sets $\A$};
+\node[below=0.5cm of BP7, font=\footnotesize, align=center] {Ensembles\\$\E$};
+
+\end{tikzpicture}
+\caption{The Bridge Paper arc from BP4 through BP7, showing the progressive development from configuration space structure to statistical ensembles.}
+\label{fig:bridgearc}
+\end{figure}
+
+% ============================================================
+% Section 2: Geometry of Admissible Sets
+% ============================================================
+\section{Geometry of Admissible Sets}
+\label{sec:geometry}
+
+\subsection{Admissible Regions in Configuration Space}
+\label{subsec:admissibleregions}
+
+Let $\G$ denote the configuration space as defined in BP6. A \emph{history} is a continuous path $\gamma: [0,1] \to \G$ connecting boundary configurations. The space of all histories carries the compact-open topology, inheriting geometric structure from $\G$.
+
+\begin{definition}[Admissible Set]
+\label{def:admissibleset}
+The \emph{admissible set} $\A \subset \mathrm{Hist}(\G)$ is the collection of all histories $\gamma$ satisfying the reconstruction consistency conditions:
+\begin{equation}
+\A = \left\{ \gamma \in \mathrm{Hist}(\G) \;\middle|\; \M[\gamma] \leq \epsilon_{\mathrm{tol}} \right\}
+\label{eq:admissibleset}
+\end{equation}
+where $\M[\gamma]$ is the mismatch functional of BP5 \cite{BP5} and $\epsilon_{\mathrm{tol}}$ is the tolerance threshold established by the reconstruction conditions.
+\end{definition}
+
+The set $\A$ is defined by geometric conditions on $\G$, not by dynamical laws. Its structure reflects the topology and metric of configuration space.
+
+\subsection{Finite-Volume and Branching Admissible Sets}
+\label{subsec:finitevolume}
+
+In generic situations, $\A$ need not be a single point or even a discrete set. Several structural features of $\G$ generically produce admissible sets with non-empty interior:
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Finite tolerance}: Any $\epsilon_{\mathrm{tol}} > 0$ defines $\A$ as a sublevel set, generically with non-empty interior.
+    \item \textbf{Symmetry}: If $\G$ admits continuous symmetries, admissible histories related by symmetry transformations are equally admissible, producing orbits within $\A$.
+    \item \textbf{Branching topology}: When $\G$ has non-trivial topology (e.g., multiple connected components, non-trivial fundamental group), histories in different topological classes may be independently admissible.
+\end{enumerate}
+
+\begin{definition}[Branching Admissible Set]
+\label{def:branching}
+An admissible set $\A$ is \emph{branching} if it contains histories $\gamma_1, \gamma_2$ that are not homotopic in $\G$. The \emph{branch index} $b(\A)$ is the number of distinct homotopy classes represented in $\A$.
+\end{definition}
+
+% ============================================================
+% Figure 2: Admissible Regions in Configuration Space
+% ============================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.2]
+    % Configuration space background
+    \fill[gray!10] (-0.5,-0.5) rectangle (6,4);
+    \node at (5.5,3.7) {$\G$};
+
+    % Admissible region (irregular shape)
+    \fill[blue!20, opacity=0.7]
+        (1,1) .. controls (1.5,2) and (2,2.5) .. (3,2.5)
+        .. controls (4,2.5) and (4.5,2) .. (4.5,1.5)
+        .. controls (4.5,1) and (4,0.5) .. (3,0.5)
+        .. controls (2,0.5) and (1,0.5) .. (1,1);
+
+    % Second admissible region (branching)
+    \fill[green!20, opacity=0.7]
+        (3.5,2.8) .. controls (4,3.2) and (4.5,3.2) .. (5,3)
+        .. controls (5.3,2.8) and (5.3,2.3) .. (5,2.2)
+        .. controls (4.5,2.1) and (4,2.3) .. (3.5,2.8);
+
+    % Boundary markers
+    \node[circle, fill=black, inner sep=2pt, label=left:$\gamma(0)$] at (0.5,1.5) {};
+    \node[circle, fill=black, inner sep=2pt, label=right:$\gamma(1)$] at (5.5,2) {};
+
+    % Admissible region labels
+    \node at (2.5,1.5) {$\A_1$};
+    \node at (4.5,2.7) {$\A_2$};
+
+    % Tolerance boundary indication
+    \draw[dashed, thick, blue!50]
+        (1,1) .. controls (1.5,2) and (2,2.5) .. (3,2.5)
+        .. controls (4,2.5) and (4.5,2) .. (4.5,1.5)
+        .. controls (4.5,1) and (4,0.5) .. (3,0.5)
+        .. controls (2,0.5) and (1,0.5) .. (1,1);
+
+    \draw[dashed, thick, green!50]
+        (3.5,2.8) .. controls (4,3.2) and (4.5,3.2) .. (5,3)
+        .. controls (5.3,2.8) and (5.3,2.3) .. (5,2.2)
+        .. controls (4.5,2.1) and (4,2.3) .. (3.5,2.8);
+
+    % Caption elements
+    \node[anchor=west] at (0,-0.2) {\footnotesize $\M[\gamma] \leq \epsilon_{\mathrm{tol}}$ defines $\A$};
+
+\end{tikzpicture}
+\caption{Admissible regions $\A_1$ and $\A_2$ in configuration space $\G$. The shaded regions represent histories satisfying reconstruction consistency. Branching occurs when topologically distinct regions are independently admissible.}
+\label{fig:admissibleregions}
+\end{figure}
+
+\subsection{Structural Reasons for Non-Uniqueness}
+\label{subsec:structuralreasons}
+
+The failure of uniqueness is not a defect but a generic feature of constraint-based selection in spaces of sufficient complexity.
+
+\begin{proposition}
+\label{prop:genericnonunique}
+Let $\G$ be a configuration space of dimension $n \geq 2$ with smooth mismatch functional $\M: \mathrm{Hist}(\G) \to \R_{\geq 0}$. For generic boundary conditions, the admissible set $\A$ defined by $\M[\gamma] \leq \epsilon_{\mathrm{tol}}$ has:
+\begin{enumerate}[label=(\roman*)]
+    \item Non-empty interior in the compact-open topology for any $\epsilon_{\mathrm{tol}} > 0$ (or positive measure, once a measure is specified).
+    \item Potentially multiple connected components.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The sublevel set of a smooth non-negative functional at any positive level generically has non-empty interior by Sard-type reasoning---generic levels are regular values, ensuring the sublevel set is not measure-zero in any reasonable sense. Multiple connected components arise when $\G$ has non-trivial topology or when the functional $\M$ has multiple local minima.
+\end{proof}
+
+\begin{remark}[Infinite-Dimensional Caveat]
+\label{rem:infinitedim}
+The invocation of Sard's theorem here is heuristic. The configuration space $\G$ and the history space $\mathrm{Hist}(\G)$ are infinite-dimensional, where Sard-type results require careful functional-analytic formulation. The argument is intended to establish genericity of non-uniqueness as a structural expectation, not as a measure-theoretic theorem. Rigorous treatment would require specifying Banach or Fr\'{e}chet structures on history space; this lies beyond the scope of the present bridge paper.
+\end{remark}
+
+\begin{remark}
+\label{rem:nodynamics}
+We emphasise that this section introduces no dynamics. The admissible set $\A$ is defined by static geometric conditions. The question of how systems ``evolve into'' $\A$ is not addressed; we characterise $\A$ itself.
+\end{remark}
+
+% ============================================================
+% Section 3: Ensembles of Admissible Histories
+% ============================================================
+\section{Ensembles of Admissible Histories}
+\label{sec:ensembles}
+
+\subsection{Definition of History Ensemble}
+\label{subsec:ensembledef}
+
+When the admissible set $\A$ contains multiple histories, the appropriate mathematical object is an \emph{ensemble}---a structured collection that respects the geometry of $\A$.
+
+\begin{definition}[History Ensemble]
+\label{def:ensemble}
+A \emph{history ensemble} $\E$ over the admissible set $\A$ is a pair $(\A, w)$ where:
+\begin{enumerate}[label=(\roman*)]
+    \item $\A \subset \mathrm{Hist}(\G)$ is the admissible set (Definition~\ref{def:admissibleset}).
+    \item $w: \A \to \R_{\geq 0}$ is a \emph{weight functional} satisfying:
+    \begin{equation}
+    w[\gamma] > 0 \quad \text{for all } \gamma \in \A
+    \label{eq:positivity}
+    \end{equation}
+\end{enumerate}
+\end{definition}
+
+The weight functional $w$ assigns relative significance to each admissible history. At this stage, we impose no normalisation---$w$ is defined up to overall positive rescaling.
+
+\begin{remark}
+\label{rem:notprobability}
+The ensemble $\E = (\A, w)$ is not defined as a probability space. We do not assume a $\sigma$-algebra, a probability measure, or sample spaces. The weight functional $w$ expresses geometric structure, not likelihood of outcomes.
+\end{remark}
+
+\begin{remark}[Ontological Neutrality]
+\label{rem:ontologicalneutrality}
+The ensemble $\E$ is a mathematical structure encoding the geometry of admissible histories. It does \emph{not} assert the simultaneous physical realisation of all histories in $\A$. The formalism is ontologically neutral: it provides a description appropriate to non-unique admissibility without commitment to any interpretation regarding which histories ``actually occur'' or whether such a question is well-posed.
+\end{remark}
+
+\subsection{Ensembles as Geometric Objects}
+\label{subsec:geometricensemble}
+
+The ensemble $\E$ inherits geometric structure from the configuration space $\G$:
+
+\begin{enumerate}[label=(\alph*)]
+    \item \textbf{Topology}: $\A$ is a subset of the history space, carrying the induced topology. The support of $w$ is $\A$ itself.
+
+    \item \textbf{Metric structure}: When $\G$ carries a metric (as in BP6), the history space inherits a natural metric (e.g., sup-norm), and $\A$ is a metric subspace.
+
+    \item \textbf{Symmetry}: If $\G$ admits a symmetry group $G$ that preserves $\M$, then $G$ acts on $\A$, and $w$ should be $G$-invariant:
+    \begin{equation}
+    w[g \cdot \gamma] = w[\gamma] \quad \text{for all } g \in G, \; \gamma \in \A
+    \label{eq:symmetry}
+    \end{equation}
+\end{enumerate}
+
+\begin{definition}[Concentrated Ensemble]
+\label{def:concentrated}
+An ensemble $\E = (\A, w)$ is \emph{$\delta$-concentrated} on a subset $\A_0 \subset \A$ if:
+\begin{equation}
+\frac{\int_{\A \setminus \A_0} w[\gamma] \, d\gamma}{\int_{\A} w[\gamma] \, d\gamma} < \delta
+\label{eq:concentrated}
+\end{equation}
+for $\delta \ll 1$. The ensemble is \emph{sharply concentrated} in the limit $\delta \to 0$.
+\end{definition}
+
+\subsection{Relation to BP6's Single-History Limit}
+\label{subsec:singlehistory}
+
+The framework of BP6 is recovered when the ensemble becomes sharply concentrated on a single history.
+
+\begin{proposition}
+\label{prop:singlehistory}
+If the ensemble $\E = (\A, w)$ is sharply concentrated on a single history $\gamma^* \in \A$, then the ensemble description reduces to the deterministic selection of BP6.
+\end{proposition}
+
+This limit is examined in detail in Section~\ref{sec:classical}.
+
+% ============================================================
+% Figure 3: Multiple Admissible Histories
+% ============================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    % Configuration space
+    \fill[gray!8] (-0.5,-0.5) rectangle (7,4.5);
+    \node at (6.5,4.2) {$\G$};
+
+    % Start and end points
+    \node[circle, fill=black, inner sep=2.5pt] (start) at (0.5,2) {};
+    \node[circle, fill=black, inner sep=2.5pt] (end) at (6.5,2) {};
+    \node[below left] at (start) {$\gamma(0)$};
+    \node[below right] at (end) {$\gamma(1)$};
+
+    % Multiple admissible histories with different weights (line thickness)
+    % History 1 (highest weight - thickest)
+    \draw[thick, blue!70, line width=2pt]
+        (start) .. controls (2,3.5) and (4,3.5) .. (end);
+    \node[blue!70] at (3,3.8) {$\gamma_1$};
+
+    % History 2 (medium weight)
+    \draw[thick, red!70, line width=1.2pt]
+        (start) .. controls (2,2.5) and (4,1.5) .. (end);
+    \node[red!70] at (3.5,1.3) {$\gamma_2$};
+
+    % History 3 (lower weight)
+    \draw[thick, green!60!black, line width=0.8pt]
+        (start) .. controls (1.5,0.5) and (5,0.5) .. (end);
+    \node[green!60!black] at (3,0.2) {$\gamma_3$};
+
+    % History 4 (lowest weight - thinnest)
+    \draw[thick, orange!80, line width=0.5pt]
+        (start) .. controls (2,4) and (5,3) .. (end);
+    \node[orange!80] at (4,3.8) {$\gamma_4$};
+
+    % Legend
+    \node[anchor=west] at (0,-0.8) {\footnotesize Line thickness indicates relative weight $w[\gamma]$};
+
+    % Ensemble notation
+    \node at (3.5,-1.3) {$\E = (\A, w)$ with $\A = \{\gamma_1, \gamma_2, \gamma_3, \gamma_4, \ldots\}$};
+
+\end{tikzpicture}
+\caption{An ensemble $\E$ of admissible histories connecting fixed boundary configurations. Line thickness represents relative weight $w[\gamma]$; all histories satisfy $\M[\gamma] \leq \epsilon_{\mathrm{tol}}$.}
+\label{fig:ensemble}
+\end{figure}
+
+% ============================================================
+% Section 4: Weighting from Reconstruction Consistency
+% ============================================================
+\section{Weighting from Reconstruction Consistency}
+\label{sec:weighting}
+
+\subsection{The Mismatch Functional}
+\label{subsec:mismatch}
+
+The mismatch functional $\M$ was introduced in BP5 \cite{BP5} to quantify deviations from reconstruction consistency. For a history $\gamma \in \mathrm{Hist}(\G)$:
+\begin{equation}
+\M[\gamma] = \int_0^1 m(\gamma(t), \dot{\gamma}(t)) \, dt
+\label{eq:mismatch}
+\end{equation}
+where $m: T\G \to \R_{\geq 0}$ is the local mismatch density on the tangent bundle.
+
+Key properties of $\M$ established in BP5--BP6:
+\begin{enumerate}[label=(M\arabic*)]
+    \item $\M[\gamma] \geq 0$ with equality only for perfectly consistent histories.
+    \item $\M$ is lower semicontinuous in the compact-open topology.
+    \item $\M$ is invariant under symmetries of $\G$.
+\end{enumerate}
+
+\subsection{Induced Weighting}
+\label{subsec:induced}
+
+The weight functional $w$ is not imposed axiomatically but emerges from $\M$ itself.
+
+\begin{definition}[Reconstruction-Induced Weight]
+\label{def:inducedweight}
+The \emph{reconstruction-induced weight} on the admissible set $\A$ is:
+\begin{equation}
+w[\gamma] = \exp\left( -\alpha \, \M[\gamma] \right)
+\label{eq:inducedweight}
+\end{equation}
+where $\alpha > 0$ is a geometric scale parameter determined by the structure of $\G$. The parameter $\alpha$ functions as a geometric resolution or discrimination scale: it controls how sharply reconstruction consistency distinguishes between histories of differing mismatch. The determination of $\alpha$ from the geometry of $\G$ lies beyond the scope of BP7.
+\end{definition}
+
+\begin{remark}
+\label{rem:effective}
+The exponential form \eqref{eq:inducedweight} is \emph{effective}, not fundamental. It is the natural choice satisfying:
+\begin{enumerate}[label=(\roman*)]
+    \item Positivity: $w[\gamma] > 0$ for all $\gamma$.
+    \item Monotonicity: histories with smaller mismatch have larger weight.
+    \item Multiplicativity: for independent subsystems, weights multiply.
+\end{enumerate}
+Alternative forms (e.g., power-law suppression) could be considered; the exponential is adopted for its mathematical tractability.
+\end{remark}
+
+\begin{proposition}
+\label{prop:weightproperties}
+The reconstruction-induced weight \eqref{eq:inducedweight} satisfies:
+\begin{enumerate}[label=(\roman*)]
+    \item $w[\gamma] \leq 1$ for all $\gamma \in \A$, with equality when $\M[\gamma] = 0$.
+    \item $w[\gamma] \to 0$ as $\M[\gamma] \to \infty$.
+    \item $w$ is continuous on $\A$.
+    \item If $\M$ is $G$-invariant, then $w$ is $G$-invariant.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Properties (i)--(ii) follow directly from the exponential form. Continuity (iii) follows from continuity of $\M$ and the exponential function. Invariance (iv) follows from $\M[g \cdot \gamma] = \M[\gamma]$.
+\end{proof}
+
+\subsection{Weighting Is Not Randomness}
+\label{subsec:notrandomness}
+
+We emphasise the conceptual status of the weight functional:
+
+\begin{assumption}[Non-Stochastic Weighting]
+\label{ass:nonstochastic}
+The weight functional $w: \A \to \R_{\geq 0}$ encodes geometric structure, not:
+\begin{enumerate}[label=(\roman*)]
+    \item Frequency of outcomes in repeated trials.
+    \item Degree of belief or credence.
+    \item Fundamental indeterminacy.
+\end{enumerate}
+\end{assumption}
+
+The weighting arises because histories with lower mismatch are ``more consistent'' in the reconstruction sense---they satisfy the geometric constraints more fully. This is a structural fact about $\G$ and $\M$, not an epistemic or stochastic statement.
+
+\subsection{Emergent Normalisation}
+\label{subsec:normalisation}
+
+Given the weight functional, a normalised version can be defined when the integral converges.
+
+\begin{definition}[Partition Functional]
+\label{def:partition}
+The \emph{partition functional} for the ensemble $\E = (\A, w)$ is:
+\begin{equation}
+Z = \int_{\A} w[\gamma] \, \mathcal{D}\gamma = \int_{\A} \exp\left( -\alpha \, \M[\gamma] \right) \mathcal{D}\gamma
+\label{eq:partition}
+\end{equation}
+where $\mathcal{D}\gamma$ denotes the appropriate measure on history space.
+\end{definition}
+
+\begin{proposition}
+\label{prop:normalisation}
+If $Z < \infty$, the normalised weight:
+\begin{equation}
+\tilde{w}[\gamma] = \frac{w[\gamma]}{Z} = \frac{1}{Z} \exp\left( -\alpha \, \M[\gamma] \right)
+\label{eq:normalisedweight}
+\end{equation}
+satisfies $\int_{\A} \tilde{w}[\gamma] \, \mathcal{D}\gamma = 1$.
+\end{proposition}
+
+\begin{remark}
+\label{rem:emergentnorm}
+Normalisation is \emph{emergent}, not postulated. We do not begin with a probability axiom requiring normalisation; rather, the geometric structure produces a finite partition functional under appropriate conditions, and normalisation becomes possible.
+\end{remark}
+
+% ============================================================
+% Section 5: Emergent Interference Structure
+% ============================================================
+\section{Emergent Interference-Like Structure}
+\label{sec:interference}
+
+\subsection{Overlap of Admissible Histories}
+\label{subsec:overlap}
+
+When multiple admissible histories pass through the same region of configuration space, their contributions to the ensemble structure combine. This combination produces cross-terms that we term \emph{interference-like structure}---a geometric effect arising from history overlap, not from wave mechanics. Having introduced this terminology, we use ``interference'' as shorthand throughout this section.
+
+\begin{definition}[History Overlap]
+\label{def:overlap}
+For histories $\gamma_1, \gamma_2 \in \A$, the \emph{overlap region} is:
+\begin{equation}
+\Omega(\gamma_1, \gamma_2) = \left\{ t \in [0,1] \;\middle|\; d_{\G}(\gamma_1(t), \gamma_2(t)) < \epsilon \right\}
+\label{eq:overlap}
+\end{equation}
+where $d_{\G}$ is the metric on $\G$ and $\epsilon$ is a geometric scale.
+\end{definition}
+
+Non-empty overlap regions indicate that the histories share configuration-space neighbourhoods at corresponding parameter values.
+
+\subsection{Cross-Terms from Reconstruction Consistency}
+\label{subsec:crossterms}
+
+Consider a functional $F$ on $\G$ evaluated over the ensemble. The ensemble average takes the form:
+\begin{equation}
+\langle F \rangle_{\E} = \frac{1}{Z} \int_{\A} F[\gamma] \, w[\gamma] \, \mathcal{D}\gamma
+\label{eq:ensembleaverage}
+\end{equation}
+
+When $\A$ is decomposed into branches $\A = \A_1 \cup \A_2 \cup \cdots$, the partition functional becomes:
+\begin{equation}
+Z = \sum_i Z_i + \sum_{i < j} Z_{ij}
+\label{eq:partitiondecomp}
+\end{equation}
+where $Z_i = \int_{\A_i} w[\gamma] \, \mathcal{D}\gamma$ and the cross-terms $Z_{ij}$ arise from overlap regions.
+
+\begin{definition}[Interference-Like Contribution]
+\label{def:interference}
+The \emph{interference-like contribution} between branches $\A_i$ and $\A_j$ is:
+\begin{equation}
+I_{ij} = \int_{\A_i} \int_{\A_j} K(\gamma, \gamma') \, w[\gamma]^{1/2} w[\gamma']^{1/2} \, \mathcal{D}\gamma \, \mathcal{D}\gamma'
+\label{eq:interferenceterm}
+\end{equation}
+where the kernel $K(\gamma, \gamma')$ encodes the overlap structure:
+\begin{equation}
+K(\gamma, \gamma') = \exp\left( -\beta \int_0^1 d_{\G}(\gamma(t), \gamma'(t))^2 \, dt \right)
+\label{eq:kernel}
+\end{equation}
+with $\beta > 0$ a geometric scale.
+\end{definition}
+
+The kernel $K(\gamma, \gamma')$ is a \emph{representative} geometric proximity kernel, not a fundamental or unique choice. Any monotone decreasing function of the integrated distance between histories would produce qualitatively similar structure. The specific exponential-quadratic form is adopted for analytical convenience and its natural interpretation as suppression of contributions from well-separated histories. The essential feature is that $K \to 1$ for coincident histories and $K \to 0$ for widely separated ones; no deeper significance is claimed.
+
+\begin{remark}[Kernel Non-Uniqueness]
+\label{rem:kernelnonunique}
+Different choices of proximity kernel $K$ lead to quantitatively different interference-like contributions $I_{ij}$ but preserve the qualitative structure: cross-terms arise from overlapping histories and vanish for separated branches.
+\end{remark}
+
+\begin{proposition}
+\label{prop:interferenceprops}
+The interference contributions satisfy:
+\begin{enumerate}[label=(\roman*)]
+    \item $I_{ij} \geq 0$ (positivity).
+    \item $I_{ij} = I_{ji}$ (symmetry).
+    \item $I_{ij} \to 0$ as histories in $\A_i$ and $\A_j$ become well-separated.
+    \item $I_{ij}$ is maximal when $\A_i$ and $\A_j$ have maximal overlap.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[Disjoint Branches]
+\label{cor:disjoint}
+If admissible history branches $\A_i$ and $\A_j$ are disjoint in configuration space---that is, if $d_{\G}(\gamma(t), \gamma'(t)) > \epsilon$ for all $\gamma \in \A_i$, $\gamma' \in \A_j$, and all $t \in [0,1]$---then the interference-like contribution vanishes: $I_{ij} = 0$. In the absence of overlap, no cross-term structure arises.
+\end{corollary}
+
+% ============================================================
+% Figure 4: Overlapping Histories and Interference
+% ============================================================
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+    % Background
+    \fill[gray!8] (-0.5,-1) rectangle (8,4.5);
+    \node at (7.5,4.2) {$\G$};
+
+    % Start and end
+    \node[circle, fill=black, inner sep=2.5pt] (start) at (0,1.5) {};
+    \node[circle, fill=black, inner sep=2.5pt] (end) at (7.5,1.5) {};
+    \node[below] at (start) {$\gamma(0)$};
+    \node[below] at (end) {$\gamma(1)$};
+
+    % Overlap region (shaded)
+    \fill[purple!20, opacity=0.6]
+        (2.8,0.8) ellipse (1.2 and 1.5);
+    \node at (2.8,-0.3) {\footnotesize Overlap $\Omega$};
+
+    % History 1
+    \draw[thick, blue!70, line width=1.5pt]
+        (start) .. controls (1,3) and (2.5,2.5) .. (3.5,1.8)
+        .. controls (4.5,1.1) and (6,1) .. (end);
+    \node[blue!70, above] at (1.5,2.8) {$\gamma_1$};
+
+    % History 2
+    \draw[thick, red!70, line width=1.5pt]
+        (start) .. controls (1,0) and (2.5,0.5) .. (3.5,1.2)
+        .. controls (4.5,1.9) and (6,2) .. (end);
+    \node[red!70, below] at (1.5,0.2) {$\gamma_2$};
+
+    % Interference arrows (bidirectional at overlap)
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, purple!70, dashed]
+        (2.5,2.2) -- (2.5,0.8);
+    \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, thick, purple!70, dashed]
+        (3.2,1.9) -- (3.2,1.1);
+
+    % Cross-term notation
+    \node[anchor=west, align=left] at (5,3.5) {$I_{12} = \int K(\gamma_1, \gamma_2) \, w^{1/2} w^{1/2}$};
+    \node[anchor=west, align=left, font=\footnotesize] at (5,3) {Cross-term from overlap};
+
+\end{tikzpicture}
+\caption{Overlapping admissible histories $\gamma_1$ and $\gamma_2$ produce interference contributions $I_{12}$ in the ensemble structure. The overlap region $\Omega$ is where histories pass through nearby configurations.}
+\label{fig:interference}
+\end{figure}
+
+\subsection{Interference as a Geometric Effect}
+\label{subsec:geometricinterference}
+
+The interference structure arises purely from the geometry of admissible sets:
+
+\begin{enumerate}[label=(\roman*)]
+    \item Multiple histories are admissible (geometric fact about $\A$).
+    \item Histories have overlap regions in $\G$ (geometric fact about paths).
+    \item The weight functional combines histories (geometric structure of $\E$).
+    \item Cross-terms appear in partition-functional calculations (mathematical consequence).
+\end{enumerate}
+
+No wave mechanics, no superposition principle, and no quantum amplitudes are invoked.
+
+\begin{remark}[Limits of the Analogy]
+\label{rem:limits}
+While the term ``interference'' evokes wave phenomena, we emphasise crucial disanalogies:
+\begin{enumerate}[label=(\alph*)]
+    \item There are no complex amplitudes---all weights are real and non-negative.
+    \item There is no wave equation---histories are not solutions to a Schr\"{o}dinger-type equation.
+    \item Interference terms are always positive (constructive)---there is no destructive interference in this framework.
+    \item The cross-terms encode geometric proximity, not phase relationships.
+\end{enumerate}
+The interference structure is a geometric shadow of quantum interference, not its derivation.
+\end{remark}
+
+% ============================================================
+% Section 6: Classical Limit
+% ============================================================
+\section{Classical Limit: Recovery of BP6}
+\label{sec:classical}
+
+\subsection{Sharp Admissibility}
+\label{subsec:sharp}
+
+The deterministic framework of BP6 is recovered in the limit of \emph{sharp admissibility}, where the admissible set collapses to a single history.
+
+\begin{definition}[Sharp Admissibility Limit]
+\label{def:sharplimit}
+The \emph{sharp admissibility limit} is the regime where:
+\begin{equation}
+\epsilon_{\mathrm{tol}} \to 0^+
+\label{eq:sharplimit}
+\end{equation}
+In this limit, $\A \to \{\gamma^*\}$ where $\gamma^*$ is the history minimising $\M$.
+\end{definition}
+
+\begin{proposition}
+\label{prop:sharplimit}
+In the sharp admissibility limit:
+\begin{enumerate}[label=(\roman*)]
+    \item The admissible set reduces to $\A = \{\gamma^*\}$ where $\M[\gamma^*] = \min_\gamma \M[\gamma]$.
+    \item The ensemble $\E$ becomes trivial: the normalised weight concentrates on $\gamma^*$ (formally, $\tilde{w} \to \delta_{\gamma^*}$ in the distributional sense).
+    \item All ensemble averages reduce to evaluation on $\gamma^*$: $\langle F \rangle_{\E} = F[\gamma^*]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+As $\epsilon_{\mathrm{tol}} \to 0$, the sublevel set $\{\gamma \mid \M[\gamma] \leq \epsilon_{\mathrm{tol}}\}$ shrinks to the set of global minimisers. Under generic conditions, this is a unique history $\gamma^*$. The normalised weight functional concentrates on $\gamma^*$---this concentration is expressed formally via delta-functional notation, understood as shorthand for the limiting behaviour of weights rather than as a rigorous distribution on infinite-dimensional space. Ensemble averages reduce to point evaluation.
+\end{proof}
+
+\subsection{Suppression of Non-Extremal Histories}
+\label{subsec:suppression}
+
+Even before the strict limit $\epsilon_{\mathrm{tol}} \to 0$, the weight functional \eqref{eq:inducedweight} provides exponential suppression of non-extremal histories.
+
+\begin{lemma}
+\label{lem:suppression}
+For the reconstruction-induced weight \eqref{eq:inducedweight}, histories with $\M[\gamma] - \M[\gamma^*] > \alpha^{-1}$ are suppressed by a factor of at least $e^{-1}$ relative to $\gamma^*$.
+\end{lemma}
+
+\begin{proof}
+Direct calculation:
+\begin{equation}
+\frac{w[\gamma]}{w[\gamma^*]} = \exp\left( -\alpha(\M[\gamma] - \M[\gamma^*]) \right) < e^{-1}
+\end{equation}
+when $\M[\gamma] - \M[\gamma^*] > \alpha^{-1}$.
+\end{proof}
+
+The parameter $\alpha$ controls the sharpness of concentration. Large $\alpha$ produces sharply concentrated ensembles approaching the deterministic limit.
+
+\subsection{Return to Deterministic Dynamics}
+\label{subsec:deterministic}
+
+\begin{corollary}
+\label{cor:deterministic}
+In the limit $\alpha \to \infty$ (sharp concentration), the ensemble description of BP7 reduces to the deterministic selection mechanism of BP6.
+\end{corollary}
+
+This establishes BP7 as a consistent generalisation of BP6: the statistical structure reduces to deterministic structure in the appropriate limit.
+
+\begin{remark}
+\label{rem:twolimits}
+Two limits recover BP6:
+\begin{enumerate}[label=(\roman*)]
+    \item Geometric limit: $\epsilon_{\mathrm{tol}} \to 0$ (admissible set shrinks).
+    \item Weighting limit: $\alpha \to \infty$ (ensemble concentrates).
+\end{enumerate}
+These limits are conceptually distinct but produce the same deterministic outcome.
+\end{remark}
+
+% ============================================================
+% Section 7: Scope, Limits, and Non-Claims
+% ============================================================
+\section{Scope, Limits, and Non-Claims}
+\label{sec:scope}
+
+To prevent misinterpretation, we state explicitly what BP7 does \emph{not} claim.
+
+\subsection{Explicit Non-Claims}
+
+\begin{enumerate}[label=\textbf{NC\arabic*.}, leftmargin=2cm]
+
+\item \textbf{BP7 does not derive quantum theory.} \\
+The statistical structure developed here has formal similarities to path-integral formulations, but no quantum amplitudes, Hilbert spaces, or operator algebras appear. The framework is pre-quantum.
+
+\item \textbf{BP7 does not provide a measurement theory.} \\
+No notion of measurement, observation, or state reduction is introduced. The ensemble $\E$ is a mathematical description of admissible sets, not a theory of experimental outcomes.
+
+\item \textbf{BP7 does not introduce observers.} \\
+The framework is entirely third-person and geometric. No observer, agent, or consciousness plays any role.
+
+\item \textbf{BP7 does not introduce fundamental randomness.} \\
+The weight functional $w$ encodes geometric structure, not stochastic processes. No probability axioms are assumed; no random variables are defined.
+
+\item \textbf{BP7 does not claim fundamental ontology.} \\
+We make no claims about what ``really exists.'' The ensemble $\E$ is a mathematical structure appropriate for describing non-unique admissibility, not a metaphysical commitment.
+
+\item \textbf{BP7 does not replace existing formalisms.} \\
+Quantum mechanics, general relativity, and other established theories are not challenged, modified, or derived. BP7 develops internal structure within the VFD framework.
+
+\end{enumerate}
+
+\subsection{What BP7 Does Claim}
+
+The positive claims of BP7 are:
+
+\begin{enumerate}[label=\textbf{C\arabic*.}, leftmargin=2cm]
+
+\item When admissibility is non-unique, ensembles are the appropriate mathematical description.
+
+\item Relative weights within ensembles emerge from reconstruction consistency via $\M$.
+
+\item Overlapping admissible histories produce interference-like geometric structure.
+
+\item The deterministic framework of BP6 is recovered in appropriate limits.
+
+\item Statistics in this framework are structural, not epistemic or stochastic.
+
+\end{enumerate}
+
+% ============================================================
+% Section 8: Conclusion
+% ============================================================
+\section{Conclusion: Statistics Without Randomness}
+\label{sec:conclusion}
+
+\subsection{Summary}
+
+This paper has developed the statistical structure that emerges when admissible geometry selection is non-unique. The key results are:
+
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Ensembles as geometric objects}: When multiple histories satisfy admissibility conditions, the appropriate description is an ensemble $\E = (\A, w)$ over the admissible set.
+
+    \item \textbf{Weights from reconstruction consistency}: The weight functional emerges from the mismatch functional $\M$, not from probability axioms. Histories with smaller mismatch carry larger weight.
+
+    \item \textbf{Interference structure}: Overlapping admissible histories produce cross-terms in ensemble calculations, generating interference-like structure through purely geometric means. These contributions are uniformly constructive (positive), reflecting their geometric origin rather than phase-based superposition.
+
+    \item \textbf{Classical limit}: The deterministic selection of BP6 is recovered when admissibility becomes sharp or concentration becomes extreme.
+\end{enumerate}
+
+\subsection{Inevitability, Not Ambition}
+
+The statistical structure of BP7 is not an ambitious extension of the VFD framework but an inevitable consequence of taking seriously the geometry of admissible sets. When constraints do not determine unique outcomes, working with the full admissible set is mathematically natural. The weight functional and interference structure follow from the same reconstruction consistency that underlies BP5 and BP6.
+
+\subsection{The BP5--BP7 Arc}
+
+Bridge Papers 5, 6, and 7 form a coherent arc:
+
+\begin{itemize}
+    \item \textbf{BP5} introduced reconstruction consistency and the mismatch functional $\M$.
+    \item \textbf{BP6} showed how admissibility constraints select equilibrium configurations.
+    \item \textbf{BP7} develops the statistical structure arising from non-unique selection.
+\end{itemize}
+
+Each paper builds directly on its predecessor, and the framework of each is recovered as a limit of its successor.
+
+\subsection{Looking Forward}
+
+BP7 completes the treatment of statistical structure within the bridge paper series. Further development---connecting to established physical formalisms, exploring dynamical implications, or investigating specific configuration spaces---lies beyond the conservative scope maintained here. The bridge papers establish foundations; applications require separate investigation.
+
+% ============================================================
+% Acknowledgments
+% ============================================================
+\section*{Acknowledgments}
+
+The author thanks the VFD research community for ongoing discussions. This work continues the bridge paper series establishing mathematical foundations for Vibrational Field Dynamics.
+
+% ============================================================
+% Appendix A: Notation Summary
+% ============================================================
+\appendix
+\section{Notation Summary}
+\label{app:notation}
+
+\begin{center}
+\begin{tabular}{c l l}
+\hline
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Introduced} \\
+\hline
+$\G$ & Configuration space & BP4/BP6 \\
+$\mathrm{Hist}(\G)$ & Space of histories in $\G$ & BP6 \\
+$\gamma$ & A history, $\gamma: [0,1] \to \G$ & BP6 \\
+$\M[\gamma]$ & Mismatch functional & BP5 \\
+$\epsilon_{\mathrm{tol}}$ & Admissibility tolerance & BP6 \\
+$\A$ & Admissible set & Def.~\ref{def:admissibleset} \\
+$\E$ & History ensemble, $\E = (\A, w)$ & Def.~\ref{def:ensemble} \\
+$w[\gamma]$ & Weight functional & Def.~\ref{def:ensemble} \\
+$\alpha$ & Geometric scale parameter & Def.~\ref{def:inducedweight} \\
+$Z$ & Partition functional & Def.~\ref{def:partition} \\
+$\Omega(\gamma_1, \gamma_2)$ & Overlap region & Def.~\ref{def:overlap} \\
+$I_{ij}$ & Interference contribution & Def.~\ref{def:interference} \\
+$K(\gamma, \gamma')$ & Overlap kernel & Eq.~\eqref{eq:kernel} \\
+$b(\A)$ & Branch index & Def.~\ref{def:branching} \\
+$\mathcal{D}\gamma$ & Measure on history space & App.~\ref{app:measure} \\
+\hline
+\end{tabular}
+\end{center}
+
+% ============================================================
+% Appendix B: Relation to BP6
+% ============================================================
+\section{Relation to BP6: Technical Clarification}
+\label{app:BP6}
+
+This appendix clarifies the technical relationship between BP6 and BP7.
+
+\subsection{BP6 as a Special Case}
+
+BP6 \cite{BP6} developed admissible geometry selection under the implicit assumption that selection is generically unique. Specifically, BP6 assumed:
+
+\begin{assumption}[BP6 Uniqueness]
+\label{ass:BP6unique}
+For generic boundary conditions, the admissible set $\A$ contains a unique history $\gamma^*$ (up to symmetry).
+\end{assumption}
+
+Under this assumption, no ensemble structure is needed: the single admissible history is selected.
+
+\subsection{BP7 as Generalisation}
+
+BP7 relaxes Assumption~\ref{ass:BP6unique}. When $\A$ contains multiple histories, BP7 provides:
+
+\begin{enumerate}[label=(\roman*)]
+    \item A definition of ensembles over non-singleton $\A$.
+    \item A weight functional derived from $\M$.
+    \item Analysis of interference structure from overlapping histories.
+\end{enumerate}
+
+\subsection{Consistency Check}
+
+\begin{proposition}
+\label{prop:consistency}
+BP7 is consistent with BP6: all results of BP6 are recovered when $|\A| = 1$.
+\end{proposition}
+
+\begin{proof}
+When $\A = \{\gamma^*\}$:
+\begin{enumerate}[label=(\roman*)]
+    \item The ensemble $\E = (\{\gamma^*\}, w)$ is trivial.
+    \item The weight $w[\gamma^*]$ is irrelevant (only ratios matter).
+    \item No overlap or interference arises (single history).
+    \item All ensemble averages reduce to $F[\gamma^*]$.
+\end{enumerate}
+This reproduces BP6's deterministic selection.
+\end{proof}
+
+\subsection{Parameter Correspondence}
+
+The geometric scale $\alpha$ in the weight functional \eqref{eq:inducedweight} does not appear in BP6, as it becomes irrelevant for singleton $\A$. However, $\alpha$ can be understood as controlling how sharply the framework distinguishes nearly-admissible histories. Large $\alpha$ recovers sharp (BP6-like) selection; small $\alpha$ allows broader ensembles.
+
+% ============================================================
+% Appendix C: On Measures over History Space
+% ============================================================
+\section{On Measures over History Space}
+\label{app:measure}
+
+The notation $\mathcal{D}\gamma$ appearing in the partition functional \eqref{eq:partition} and related expressions requires clarification to avoid misinterpretation.
+
+\subsection{What $\mathcal{D}\gamma$ Is Not}
+
+The symbol $\mathcal{D}\gamma$ is \emph{not} assumed to be:
+\begin{enumerate}[label=(\roman*)]
+    \item A canonical path-integral measure in the sense of quantum field theory.
+    \item A Wiener measure or any stochastic process measure.
+    \item A rigorously constructed Lebesgue-type measure on infinite-dimensional space.
+\end{enumerate}
+We do not invoke the machinery of Feynman path integrals, and no quantum-mechanical interpretation is intended or required.
+
+\subsection{Minimal Properties of Admissible Measures}
+
+For the constructions in BP7, we require only that a measure on history space satisfy the following minimal properties:
+\begin{enumerate}[label=(P\arabic*)]
+    \item \textbf{Positivity}: The measure assigns positive weight to non-empty open subsets of $\A$.
+    \item \textbf{Locality}: The measure respects the local structure of the configuration space $\G$; histories differing only on sets of measure zero in $[0,1]$ are identified.
+    \item \textbf{Symmetry invariance}: The measure is invariant under whatever symmetry group $G$ has been quotiented in the construction of $\G$ (as established in BP6).
+\end{enumerate}
+
+\subsection{Relative Weighting Suffices}
+
+A crucial observation is that BP7's constructions require only \emph{relative} weighting, not absolute normalisation. The partition functional $Z$ appears only as a normalising denominator; all physical quantities are ratios. Consequently:
+\begin{itemize}
+    \item We do not require $\mathcal{D}\gamma$ to be a probability measure.
+    \item We do not require $Z$ to have any particular finite value, only that ratios of integrals be well-defined.
+    \item Overall rescaling of $\mathcal{D}\gamma$ cancels in all expressions of interest.
+\end{itemize}
+
+\subsection{Effective Existence}
+
+We assume the existence of a measure satisfying (P1)--(P3) at an \emph{effective} level, appropriate to the bridge-paper scope. This is a working assumption, not a theorem. Rigorous construction of such measures on infinite-dimensional history spaces is a substantial mathematical problem lying beyond the present work. The bridge paper framework proceeds under the assumption that such measures exist in a sufficiently well-behaved sense to support the geometric constructions developed here.
+
+\begin{remark}
+\label{rem:measurescope}
+The measure-theoretic foundations of integration over history space are deferred to future work. BP7 develops the \emph{structural} features of ensembles---weighting, interference-like contributions, and classical limits---under the assumption that appropriate measures exist, without claiming to construct them rigorously.
+\end{remark}
+
+% ============================================================
+% Bibliography
+% ============================================================
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
